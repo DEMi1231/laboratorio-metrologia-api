@@ -30,7 +30,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-
+##
 # Registro de routers
 app.include_router(calibraciones_router)
 app.include_router(clientes_router)
@@ -59,6 +59,7 @@ def verificar_estado():
 
 
 # Diagnóstico de conexión MySQL
+# Eliminar en producción, ya que expone información sensible
 @app.get("/database-test")
 def probar_conexion():
     try:
@@ -92,6 +93,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Mostrar panel web
+# Modificar para llegar desde el home
 @app.get("/panel", include_in_schema=False)
 def mostrar_frontend():
     archivo = BASE_DIR / "frontend" / "index.html"
