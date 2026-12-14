@@ -1,7 +1,10 @@
+
+import { apiUrl } from "./api";
+
 export type Usuario = {
-    id:number;
-    nombre:string;
-    correo:string;
+    id: number;
+    nombre: string;
+    correo: string;
     rol: "admin" | "usuario";
     activo: boolean;
 };
@@ -12,37 +15,41 @@ type TokenRespuesta = {
 };
 
 export async function iniciarSesion(
-    correo: string, 
+    correo: string,
     password: string
 ): Promise<TokenRespuesta> {
-        const datos = new URLSearchParams();
+    const datos = new URLSearchParams();
 
-        datos.append("username", correo);
-        datos.append("password", password);
-        const respuesta = await fetch("/api/auth/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body: datos,
-        });
-        if(!respuesta.ok) {
-            throw new Error("Correo o contraseña incorrectos");
-        }
-        return respuesta.json();
+    datos.append("username", correo);
+    datos.append("password", password);
+
+    const respuesta = await fetch(apiUrl("auth/login"), {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: datos,
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("Correo o contraseña incorrectos");
     }
 
-    export async function obtenerPerfil(
-        token: string
-    ): Promise<Usuario> {
-        const respuesta = await fetch("/api/auth/me", {
-            headers: {
-                "Authorization": `Bearer ${token}`,
-            },
-        });
-        if(!respuesta.ok) {
-            throw new Error("No se pudo verificar la sesión");
-        }
-        return respuesta.json(
-        )
+    return respuesta.json();
+}
+
+export async function obtenerPerfil(
+    token: string
+): Promise<Usuario> {
+    const respuesta = await fetch(apiUrl("auth/me"), {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    if (!respuesta.ok) {
+        throw new Error("No se pudo verificar la sesión");
     }
+
+    return respuesta.json();
+}

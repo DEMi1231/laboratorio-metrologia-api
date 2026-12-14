@@ -1,3 +1,6 @@
+
+import { apiUrl } from "./api";
+
 export type Cliente = {
     id: number;
     nombre: string;
@@ -9,14 +12,14 @@ export type Cliente = {
 export async function obtenerClientes(
     token: string
 ): Promise<Cliente[]> {
-    const respuesta = await fetch ("/api/clientes", {
+    const respuesta = await fetch(apiUrl("clientes/"), {
         method: "GET",
         headers: {
             Authorization: `Bearer ${token}`,
         },
     });
 
-    if(!respuesta.ok){
+    if (!respuesta.ok) {
         throw new Error(
             `Error al consultar clientes: ${respuesta.status}`
         );
@@ -25,5 +28,4 @@ export async function obtenerClientes(
     const datos: Cliente[] = await respuesta.json();
 
     return datos;
-        
 }

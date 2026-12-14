@@ -5,7 +5,8 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import type {Usuario} from './services/auth';
 import './App.css';
-import Clientes from "./pages/Clientes";
+import Cliente from "./pages/Clientes";
+import Metrologia from './pages/Metrologia';
 
 function App() {
   const [paginaActual, setPaginaActual] = useState("Dashboard");
@@ -37,14 +38,16 @@ function App() {
       />
 
       <div className="contenido">
-        <Header titulo={paginaActual} />
+        <Header titulo={paginaActual} nombreUsuario={usuario.nombre} cerrarSesion={cerrarSesion} />
 
         <main className="main">
           {paginaActual === "Dashboard" ||
           paginaActual === "Panel de control" ? (
             <Dashboard /> 
           ) : paginaActual === "Ventas" ? (
-            <Clientes token={token} />
+            <Cliente token={token} />
+          ) : paginaActual === "Metrología" ? (
+            <Metrologia token={token} />
           ) : (
             <section>
               <h2>{paginaActual}</h2>

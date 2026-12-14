@@ -1,4 +1,3 @@
-import {useState} from 'react';
 import './Sidebar.css';
 
 
@@ -11,7 +10,7 @@ const opciones = [
         "Dashboard",
         "Ventas",
         "Logistica",
-        "Metrologia",
+        "Metrología",
         "Certificados"
     ];
 
