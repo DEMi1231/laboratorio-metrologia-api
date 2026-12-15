@@ -1,13 +1,9 @@
 
-import logging
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
-
-from app.db.database import engine
 
 # Importación de routers
 from app.api.clientes import router as clientes_router
@@ -19,15 +15,24 @@ from app.api.patrones import router as patrones_router
 from app.api.auth import router as auth_router
 
 
-# Configuración de logs
-logger = logging.getLogger(__name__)
-
-
 # Inicialización de FastAPI
 app = FastAPI(
     title="Laboratorio de Metrología",
     description="API para administrar calibraciones",
     version="1.0.0"
+)
+
+
+# Configuración CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://eloquent-illumination-production-7a4e8590.up.railway.app",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 
@@ -58,40 +63,10 @@ def verificar_estado():
     }
 
 
-# Diagnóstico de conexión MySQL
-@app.get("/database-test")
-def probar_conexion():
-    try:
-        with engine.connect() as conexion:
-            resultado = conexion.execute(
-                text("SELECT DATABASE()")
-            )
-
-            nombre = resultado.scalar()
-
-        return {
-            "estado": "conectado",
-            "base_datos": nombre
-        }
-
-    except SQLAlchemyError:
-        # Registra el error técnico en Railway.
-        # No muestra credenciales al usuario.
-        logger.exception(
-            "Error de conexión MySQL"
-        )
-
-        raise HTTPException(
-            status_code=503,
-            detail="Error al conectar con MySQL"
-        )
-
-
-# Ruta del frontend
+# Ruta del frontend anterior
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Mostrar panel web
 @app.get("/panel", include_in_schema=False)
 def mostrar_frontend():
     archivo = BASE_DIR / "frontend" / "index.html"
